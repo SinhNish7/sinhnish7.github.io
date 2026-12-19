@@ -10,6 +10,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="motion.css?v=3" />
+  <script>
+    /* Enable the motion layer only for visitors who have not asked for reduced motion.
+       If motion.js has not taken over within 4 seconds, fall back to the plain page. */
+    (function () {
+      var d = document.documentElement;
+      if (!('IntersectionObserver' in window)) return;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      d.classList.add('motion');
+      window.__motionGuard = setTimeout(function () { d.classList.remove('motion'); }, 4000);
+    })();
+  </script>
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
@@ -63,7 +75,7 @@
           <div class="intro-facts"><div><b>03<span>+</span></b><small>YEARS IN AUTOMOTIVE<br>ELECTRICAL DESIGN</small></div><div><b>E/E</b><small>ENGINEERING<br>FOCUS</small></div><div><b>V</b><small>MODEL-DRIVEN<br>DEVELOPMENT</small></div></div>
         </div>
       </div>
-      <div class="stack-block"><div class="stack-label">THE ENGINEERING TOOLKIT</div><div class="stack-marquee"><div class="stack-track"><span>Automotive Electrical Design</span><i>✳</i><span>FTA</span><i>✳</i><span>FMEA</span><i>✳</i><span>DRBFM</span><i>✳</i><span>NX CAD</span><i>✳</i><span>NX Drawing</span><i>✳</i><span>Reliability Engineering</span><i>✳</i><span>CAE</span><i>✳</i><span>Project Coordination</span><i>✳</i><span>Automotive Electrical Design</span><i>✳</i><span>FTA</span><i>✳</i><span>FMEA</span><i>✳</i><span>DRBFM</span><i>✳</i><span>NX CAD</span><i>✳</i><span>NX Drawing</span><i>✳</i><span>Reliability Engineering</span><i>✳</i><span>CAE</span><i>✳</i><span>Project Coordination</span><i>✳</i></div></div></div>
+      <div class="stack-block"><div class="stack-label">THE ENGINEERING TOOLKIT</div><div class="stack-marquee"><div class="stack-track"><span>Automotive Electrical Design</span><i>✳</i><span>FTA</span><i>✳</i><span>FMEA</span><i>✳</i><span>DRBFM</span><i>✳</i><span>NX CAD</span><i>✳</i><span>NX Drawing</span><i>✳</i><span>Reliability Engineering</span><i>✳</i><span>CAE</span><i>✳</i><span>Project Coordination</span><i>✳</i><span>Automotive Electrical Design</span><i>✳</i><span>FTA</span><i>✳</i><span>FMEA</span><i>✳</i><span>DRBFM</span><i>✳</i><span>NX CAD</span><i>✳</i><span>NX Drawing</span><i>✳</i><span>Reliability Engineering</span><i>✳</i><span>CAE</span><i>✳</i><span>Project Coordination</span><i>✳</i></div></div><div class="stack-marquee is-reverse" aria-hidden="true"><div class="stack-track"><span>MATLAB</span><i>✳</i><span>CANoe</span><i>✳</i><span>Vector Toolchain</span><i>✳</i><span>DFMEA</span><i>✳</i><span>VAVE</span><i>✳</i><span>IATF 16949</span><i>✳</i><span>ISO 16750</span><i>✳</i><span>Six Sigma Black Belt</span><i>✳</i><span>MATLAB</span><i>✳</i><span>CANoe</span><i>✳</i><span>Vector Toolchain</span><i>✳</i><span>DFMEA</span><i>✳</i><span>VAVE</span><i>✳</i><span>IATF 16949</span><i>✳</i><span>ISO 16750</span><i>✳</i><span>Six Sigma Black Belt</span><i>✳</i><span>MATLAB</span><i>✳</i><span>CANoe</span><i>✳</i><span>Vector Toolchain</span><i>✳</i><span>DFMEA</span><i>✳</i><span>VAVE</span><i>✳</i><span>IATF 16949</span><i>✳</i><span>ISO 16750</span><i>✳</i><span>Six Sigma Black Belt</span><i>✳</i><span>MATLAB</span><i>✳</i><span>CANoe</span><i>✳</i><span>Vector Toolchain</span><i>✳</i><span>DFMEA</span><i>✳</i><span>VAVE</span><i>✳</i><span>IATF 16949</span><i>✳</i><span>ISO 16750</span><i>✳</i><span>Six Sigma Black Belt</span><i>✳</i></div></div></div>
     </section>
 
     <section class="services section-shell" id="services">
@@ -127,5 +139,6 @@
   <footer class="site-footer"><span>© <span id="year"></span> Nishank Sinha. All rights reserved.</span><div><a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#projects">PROJECTS</a><a href="#contact">CONTACT</a></div><span>DESIGNED FOR THE DETAILS.</span></footer>
   <script src="script.js?v=2"></script>
   <script src="game.js?v=2" defer></script>
+  <script src="motion.js?v=3" defer></script>
 </body>
 </html>
