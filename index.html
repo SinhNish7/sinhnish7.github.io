@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
@@ -21,7 +21,7 @@
       <a href="#about">ABOUT</a>
       <a href="#services">SERVICE</a>
       <a href="#projects">PROJECT</a>
-      <a href="#components">COMPONENTS</a>
+      <a href="#rnd">R&amp;D</a>
       <a href="#contact">CONTACT</a>
     </nav>
   </header>
@@ -100,10 +100,21 @@
       </article>
     </section>
 
-    <section class="components-section" id="components">
-      <div class="section-meta section-shell"><span>ENGINEERING MINDSET</span><span>04 / THE DETAILS</span></div>
-      <div class="pixel-stage"><div class="pixel-caption"><span>BUILT ON CURIOSITY</span><span>THINK · DESIGN · VERIFY</span></div><div class="pixel-type" aria-label="Hello Engineering">HELLO<br>ENGINEERING</div><div class="pixel-orb"></div><div class="pixel-rule"></div><p class="pixel-sub">GOOD ENGINEERING IS<br><em>IN THE DETAILS.</em></p></div>
-      <div class="component-footer section-shell"><p>From a single requirement to a complete system, every detail has a role to play.</p><span>RELIABILITY IS DESIGNED IN.</span></div>
+    <section class="rnd-section" id="rnd">
+      <h2 class="sr-only">R&amp;D brick breaker game</h2>
+      <div class="section-meta section-shell"><span>R&amp;D LAB</span><span>04 / BRICK BREAKER</span></div>
+      <div class="rnd-stage section-shell">
+        <div class="rnd-hud" aria-live="off"><span>SCORE<b id="rnd-score">0</b></span><span>BRICKS LEFT<b id="rnd-left">0</b></span><span>BALLS<b id="rnd-lives">3</b></span></div>
+        <div class="rnd-board" id="rnd-board" data-state="serve">
+          <canvas id="rnd-canvas" tabindex="0" role="img" aria-label="Brick breaker game. The bricks spell R and D. Move the paddle with a mouse, touch or the left and right arrow keys. Press space or click to launch the ball."></canvas>
+          <div class="rnd-overlay" id="rnd-overlay" role="status">
+            <p id="rnd-message"></p>
+            <button class="pill-link" id="rnd-action" type="button"><span id="rnd-action-label">LAUNCH</span> <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+        <p class="rnd-hint">MOUSE, TOUCH OR ← → TO MOVE · CLICK OR SPACE TO LAUNCH</p>
+      </div>
+      <div class="rnd-footer section-shell"><p>Clear every brick to finish the run.</p><span>RESEARCH · DEVELOP · REPEAT.</span></div>
     </section>
 
     <section class="contact section-shell" id="contact">
@@ -114,6 +125,7 @@
   </main>
 
   <footer class="site-footer"><span>© <span id="year"></span> Nishank Sinha. All rights reserved.</span><div><a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#projects">PROJECTS</a><a href="#contact">CONTACT</a></div><span>DESIGNED FOR THE DETAILS.</span></footer>
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
+  <script src="game.js?v=2" defer></script>
 </body>
 </html>
