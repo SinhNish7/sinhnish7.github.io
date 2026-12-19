@@ -4,33 +4,65 @@
   const canvas = document.getElementById('breakoutCanvas');
   if (!root || !canvas) return;
   const ctx = canvas.getContext('2d');
-  const scoreNode = document.getElementById('gameScore');
   const livesNode = document.getElementById('gameLives');
   const overlay = document.getElementById('gameOverlay');
-  const replayButton = document.getElementById('gameReplay');
   const W = 960, H = 440;
   const paddle = {w: 132, h: 11, x: W / 2 - 66, y: H - 36, target: W / 2};
   const ball = {x: W / 2, y: H - 58, r: 7, vx: 3.2, vy: -4.25};
-  const cols = 12, rows = 5, brickGap = 8, brickLeft = 36, brickTop = 42, brickH = 17;
-  const brickW = (W - brickLeft * 2 - brickGap * (cols - 1)) / cols;
-  let bricks = [], score = 0, lives = 3, state = 'waiting', frame = 0, lastTime = 0, autoStarted = false, loopId = 0, pointerActive = false;
+
+  // The bricks spell "ENGG." in a 5x7 pixel font. Each '1' is one brick.
+  // A two-column gap before the full stop gives the "ENGG ." spacing.
+  const GLYPHS = {
+    E: ['11111', '10000', '10000', '11110', '10000', '10000', '11111'],
+    N: ['10001', '11001', '10101', '10011', '10001', '10001', '10001'],
+    G: ['01110', '10001', '10000', '10111', '10001', '10001', '01110'],
+    '.': ['00', '00', '00', '00', '00', '11', '11']
+  };
+  const LAYOUT = [['E'], ['N'], ['G'], ['G'], null, ['.']]; // null = wider gap
+  const brickGap = 4, brickLeft = 36, brickTop = 48, brickH = 22, letterGap = 1, wordGap = 2;
+
+  let bricks = [], lives = 3, state = 'waiting', lastTime = 0, autoStarted = false, loopId = 0;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   function seedBricks() {
+    // Work out the column span of the whole word first so it fills the canvas width.
+    let cols = 0;
+    LAYOUT.forEach((item, i) => {
+      if (item === null) { cols += wordGap; return; }
+      cols += GLYPHS[item[0]][0].length;
+      const next = LAYOUT[i + 1];
+      if (next !== undefined && next !== null) cols += letterGap;
+    });
+    const brickW = (W - brickLeft * 2 - brickGap * (cols - 1)) / cols;
     bricks = [];
-    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-      bricks.push({x: brickLeft + c * (brickW + brickGap), y: brickTop + r * (brickH + brickGap), w: brickW, h: brickH, alive: true, shade: r});
-    }
+    let col = 0;
+    LAYOUT.forEach((item, i) => {
+      if (item === null) { col += wordGap; return; }
+      const glyph = GLYPHS[item[0]];
+      glyph.forEach((line, r) => {
+        for (let c = 0; c < line.length; c++) {
+          if (line[c] !== '1') continue;
+          bricks.push({
+            x: brickLeft + (col + c) * (brickW + brickGap),
+            y: brickTop + r * (brickH + brickGap),
+            w: brickW, h: brickH, alive: true, row: r, accent: item[0] === '.'
+          });
+        }
+      });
+      col += glyph[0].length;
+      const next = LAYOUT[i + 1];
+      if (next !== undefined && next !== null) col += letterGap;
+    });
   }
+
   function updateHud() {
-    if (scoreNode) scoreNode.textContent = String(score).padStart(4, '0');
-    if (livesNode) {
-      const dots = Array.from(livesNode.querySelectorAll('.life-dot'));
-      dots.forEach((dot, index) => dot.classList.toggle('lost', index >= lives));
-      livesNode.setAttribute('aria-label', `${lives} balls remaining`);
-    }
+    if (!livesNode) return;
+    const dots = Array.from(livesNode.querySelectorAll('.life-dot'));
+    dots.forEach((dot, index) => dot.classList.toggle('lost', index >= lives));
+    livesNode.setAttribute('aria-label', `${lives} ${lives === 1 ? 'ball' : 'balls'} remaining`);
   }
   function resetBall() { ball.x = W / 2; ball.y = H - 58; ball.vx = (Math.random() > .5 ? 1 : -1) * 3.1; ball.vy = -4.2; paddle.x = W / 2 - paddle.w / 2; paddle.target = W / 2; }
-  function resetAll() { score = 0; lives = 3; state = 'running'; seedBricks(); resetBall(); updateHud(); if (overlay) overlay.classList.add('is-hidden'); lastTime = performance.now(); startLoop(); }
+  function resetAll() { lives = 3; state = 'running'; seedBricks(); resetBall(); updateHud(); if (overlay) overlay.classList.add('is-hidden'); lastTime = performance.now(); startLoop(); }
   function startLoop() { if (loopId) cancelAnimationFrame(loopId); loopId = requestAnimationFrame(tick); }
   function roundRect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
   function draw() {
@@ -41,8 +73,12 @@
     for (let y = 40; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
     bricks.forEach(brick => {
       if (!brick.alive) return;
-      const alpha = .42 + (rows - brick.shade) * .095;
-      ctx.fillStyle = `rgba(178,211,139,${alpha})`;
+      if (brick.accent) {
+        ctx.fillStyle = 'rgba(198,229,160,.96)';
+      } else {
+        const alpha = .46 + (7 - brick.row) * .07;
+        ctx.fillStyle = `rgba(178,211,139,${alpha})`;
+      }
       roundRect(brick.x, brick.y, brick.w, brick.h, 3); ctx.fill();
       ctx.fillStyle = 'rgba(245,248,235,.18)'; ctx.fillRect(brick.x + 5, brick.y + 3, Math.max(8, brick.w * .28), 1);
     });
@@ -71,46 +107,71 @@
       const hit = (ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2);
       ball.vx = hit * 5.2; ball.vy = -Math.max(3.7, Math.sqrt(34 - ball.vx * ball.vx)); ball.y = paddle.y - ball.r - 1;
     }
-    let hitBrick = false;
     for (const brick of bricks) {
       if (!brick.alive) continue;
       if (ball.x + ball.r > brick.x && ball.x - ball.r < brick.x + brick.w && ball.y + ball.r > brick.y && ball.y - ball.r < brick.y + brick.h) {
-        brick.alive = false; score += 10; updateHud();
+        brick.alive = false;
         const overlapX = Math.min(ball.x + ball.r - brick.x, brick.x + brick.w - (ball.x - ball.r));
         const overlapY = Math.min(ball.y + ball.r - brick.y, brick.y + brick.h - (ball.y - ball.r));
         if (overlapX < overlapY) ball.vx *= -1; else ball.vy *= -1;
-        hitBrick = true; break;
+        break;
       }
     }
     if (ball.y > H + ball.r) {
       lives -= 1; updateHud();
-      if (lives <= 0) { state = 'over'; showOverlay('SYSTEM PAUSED', 'Three runs used. Re-enter when ready.'); draw(); return; }
+      if (lives <= 0) { state = 'over'; showOverlay('over'); draw(); return; }
       resetBall();
     }
-    if (bricks.every(brick => !brick.alive)) { state = 'won'; showOverlay('SYSTEM VERIFIED', 'All targets cleared. Run it again?'); draw(); return; }
+    if (bricks.every(brick => !brick.alive)) { state = 'won'; showOverlay('won'); draw(); return; }
     draw();
-    frame++;
     loopId = requestAnimationFrame(tick);
   }
-  function showOverlay(title, message) {
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+  function replayButton() {
+    const button = el('button', 'game-replay', 'REPLAY ');
+    button.type = 'button';
+    button.appendChild(el('span', '', '↻'));
+    button.addEventListener('click', () => { autoStarted = true; resetAll(); });
+    return button;
+  }
+  function showOverlay(kind) {
     if (!overlay) return;
-    overlay.innerHTML = `<span class="game-overlay-kicker">${title === 'SYSTEM VERIFIED' ? 'VERIFICATION COMPLETE' : 'BUILT ON CURIOSITY'}</span><strong>${title}</strong><span>${message}</span>`;
+    overlay.textContent = '';
+    if (kind === 'won') {
+      overlay.append(
+        el('span', 'game-overlay-kicker', 'VERIFICATION COMPLETE'),
+        el('strong', '', 'SYSTEM VERIFIED'),
+        el('span', 'game-overlay-note', 'All targets cleared. Run it again?'),
+        replayButton()
+      );
+    } else {
+      overlay.append(
+        el('span', 'game-overlay-kicker', 'BUILT ON CURIOSITY'),
+        replayButton(),
+        el('span', 'game-overlay-note', 'Three runs used.')
+      );
+    }
     overlay.classList.remove('is-hidden');
   }
+
   function setPointer(clientX) {
     const rect = canvas.getBoundingClientRect();
     const scaleX = W / rect.width;
     paddle.target = (clientX - rect.left) * scaleX;
   }
-  canvas.addEventListener('pointermove', event => { pointerActive = true; setPointer(event.clientX); });
-  canvas.addEventListener('pointerdown', event => { pointerActive = true; setPointer(event.clientX); canvas.setPointerCapture?.(event.pointerId); });
-  canvas.addEventListener('pointerleave', () => { pointerActive = false; });
+  canvas.addEventListener('pointermove', event => setPointer(event.clientX));
+  canvas.addEventListener('pointerdown', event => { setPointer(event.clientX); canvas.setPointerCapture?.(event.pointerId); });
   window.addEventListener('keydown', event => {
     if (!root.matches(':hover') && !root.contains(document.activeElement)) return;
     if (event.key === 'ArrowLeft') { paddle.target = Math.max(0, paddle.target - 65); event.preventDefault(); }
     if (event.key === 'ArrowRight') { paddle.target = Math.min(W, paddle.target + 65); event.preventDefault(); }
   });
-  replayButton?.addEventListener('click', () => { autoStarted = true; resetAll(); });
 
   // Auto-run the playable demo the first time it scrolls into view.
   const startObserver = new IntersectionObserver(entries => {
