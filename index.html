@@ -1,144 +1,159 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#050505" />
-  <meta name="description" content="Nishank Sinha — E/E Automotive Professional specialising in automotive electrical design, controller systems, reliability engineering and failure analysis." />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070807">
+  <meta name="description" content="Nishank Sinha — E/E Automotive Professional specialising in automotive electrical design, controller systems, systems engineering and reliability." />
   <title>Nishank Sinha — E/E Automotive Professional</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2" />
-  <link rel="stylesheet" href="motion.css?v=3" />
-  <script>
-    /* Enable the motion layer only for visitors who have not asked for reduced motion.
-       If motion.js has not taken over within 4 seconds, fall back to the plain page. */
-    (function () {
-      var d = document.documentElement;
-      if (!('IntersectionObserver' in window)) return;
-      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      d.classList.add('motion');
-      window.__motionGuard = setTimeout(function () { d.classList.remove('motion'); }, 4000);
-    })();
-  </script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="script.js?v=3" defer></script>
+  <script src="game.js?v=3" defer></script>
 </head>
 <body>
-  <div class="noise" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="intro-screen" id="introScreen" aria-hidden="true">
+    <div class="intro-topline"><span>NISHANK SINHA</span><span>E/E AUTOMOTIVE PROFESSIONAL</span></div>
+    <canvas class="intro-particles" id="introParticles"></canvas>
+    <div class="intro-lockup" id="introLockup">
+      <div class="intro-hi" id="introHi"><span data-hi-letter="H">H</span><span data-hi-letter="I">I</span></div>
+      <div class="intro-name" id="introName">
+        <span class="name-static">N</span><span class="name-target" data-target-letter="I">I</span><span class="name-static">S</span><span class="name-target" data-target-letter="H">H</span><span class="name-static">A</span><span class="name-static">N</span><span class="name-static">K</span>
+      </div>
+      <div class="intro-portfolio" id="introPortfolio">PORTFOLIO</div>
+      <p class="intro-caption">THINK&nbsp; / &nbsp;DESIGN&nbsp; / &nbsp;VERIFY</p>
+    </div>
+  </div>
+
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="Nishank Sinha home">NISHANK SINHA<span class="brand-dot">.</span></a>
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+    <a class="brand" href="#home" aria-label="Nishank Sinha — Home">NISHANK SINHA</a>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="#home" class="active">HOME</a>
+      <a href="#home">HOME</a>
       <a href="#about">ABOUT</a>
       <a href="#services">SERVICE</a>
       <a href="#projects">PROJECT</a>
-      <a href="#rnd">R&amp;D</a>
       <a href="#contact">CONTACT</a>
     </nav>
+    <a class="header-cta" href="mailto:sinhnofficial@gmail.com">LET'S TALK <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><i></i><i></i></button>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero" id="home">
-      <canvas id="starfield" aria-hidden="true"></canvas>
+      <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-orbit orbit-one" aria-hidden="true"></div>
       <div class="hero-orbit orbit-two" aria-hidden="true"></div>
-      <div class="hero-kicker"><span class="status-dot"></span> AUTOMOTIVE ELECTRONICS · SYSTEMS · RELIABILITY</div>
-      <div class="hero-title-wrap">
-        <div class="hero-overline">ENGINEERING PORTFOLIO / 2026</div>
-        <h1 class="hero-title">PORTFOLIO</h1>
+      <div class="hero-content">
+        <div class="hero-kicker"><span class="status-dot"></span> AUTOMOTIVE ELECTRONICS · SYSTEMS · RELIABILITY</div>
+        <div class="hero-overline"><span>BUILT ON CURIOSITY</span><span>THINK / DESIGN / VERIFY</span><span>ENGINEERING PORTFOLIO / 2026</span></div>
+        <h1 class="hero-title">PORTFOLIO<span class="hero-period">.</span></h1>
         <div class="hero-bottom">
           <div>
-            <p class="hero-role">E/E Automotive <em>Professional</em></p>
-            <p class="hero-sub">Designing dependable electronic systems for mobility.</p>
+            <p class="hero-role">E/E Automotive Professional</p>
+            <p class="hero-description">Designing dependable electronic systems<br>for mobility.</p>
           </div>
           <div class="hero-actions">
-            <a class="round-arrow" href="#about" aria-label="Scroll to introduction">↘</a>
-            <a class="pill-link" href="#contact">GET IN TOUCH <span>↗</span></a>
+            <a class="text-link" href="#about">EXPLORE THE WORK <span>↘</span></a>
+            <a class="outline-link" href="#contact">GET IN TOUCH <span>↗</span></a>
+          </div>
+        </div>
+        <div class="hero-index"><span>SCROLL TO EXPLORE</span><span>01 — 06</span></div>
+      </div>
+      <div class="hero-side-note">GOOD ENGINEERING IS IN THE DETAILS</div>
+    </section>
+
+    <section class="about section-pad" id="about">
+      <div class="section-topline"><span>ABOUT ME</span><span>01 / INTRODUCTION</span></div>
+      <div class="about-grid">
+        <div class="about-photo-column">
+          <div class="portrait-stage" id="portraitStage">
+            <img class="portrait-image" id="profileImage" src="assets/profile.webp" alt="Professional portrait of Nishank Sinha" loading="eager">
+            <canvas class="portrait-particles" id="portraitParticles" aria-hidden="true"></canvas>
+            <div class="portrait-corner portrait-corner-tl"></div><div class="portrait-corner portrait-corner-br"></div>
+            <span class="portrait-index">NS / 001</span>
+          </div>
+          <div class="photo-caption"><span>E/E · AUTOMOTIVE</span><span>DESIGN &amp; DEVELOPMENT</span></div>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">A LITTLE ABOUT MY WORK</p>
+          <h2 class="section-heading">Intro<span class="accent-dot">.</span></h2>
+          <p class="about-lead">Hello, I’m Nishank. An E/E Automotive Professional with 3 years of experience in automotive electrical design.</p>
+          <p>I work across controller design, systems engineering and reliability-focused problem solving — connecting requirements, electrical architecture, packaging and failure analysis to build robust automotive solutions.</p>
+          <p>My approach combines structured engineering methods with practical design thinking, from the first requirement through analysis, design review and validation.</p>
+          <div class="about-tags"><span>CONTROLLER DESIGN</span><span>SYSTEMS ENGINEERING</span><span>RELIABILITY</span></div>
+          <div class="about-stats">
+            <div><strong>03<span>+</span></strong><small>YEARS IN AUTOMOTIVE<br>ELECTRICAL DESIGN</small></div>
+            <div><strong>E/E</strong><small>ENGINEERING<br>FOCUS</small></div>
+            <div><strong>V</strong><small>MODEL-DRIVEN<br>DEVELOPMENT</small></div>
           </div>
         </div>
       </div>
-      <div class="hero-foot"><span>SCROLL TO EXPLORE</span><span>01 — 06</span></div>
+
+      <div class="toolkit" aria-label="Engineering toolkit">
+        <div class="toolkit-heading"><span>THE ENGINEERING TOOLKIT</span><span>METHODS · TOOLS · PRACTICE</span></div>
+        <div class="marquee-row"><div class="marquee-track">
+          <span>Automotive Electrical Design</span><b>✳</b><span>FTA</span><b>✳</b><span>FMEA</span><b>✳</b><span>DRBFM</span><b>✳</b><span>NX CAD</span><b>✳</b><span>NX Drawing</span><b>✳</b><span>Reliability Engineering</span><b>✳</b><span>CAE</span><b>✳</b><span>Project Coordination</span><b>✳</b>
+          <span>Automotive Electrical Design</span><b>✳</b><span>FTA</span><b>✳</b><span>FMEA</span><b>✳</b><span>DRBFM</span><b>✳</b><span>NX CAD</span><b>✳</b><span>NX Drawing</span><b>✳</b><span>Reliability Engineering</span><b>✳</b><span>CAE</span><b>✳</b><span>Project Coordination</span><b>✳</b>
+        </div></div>
+        <div class="marquee-row reverse"><div class="marquee-track">
+          <span>MATLAB</span><b>✳</b><span>CANoe</span><b>✳</b><span>Vector Toolchain</span><b>✳</b><span>DFMEA</span><b>✳</b><span>VAVE</span><b>✳</b><span>IATF 16949</span><b>✳</b><span>ISO 16750</span><b>✳</b><span>Six Sigma Black Belt</span><b>✳</b>
+          <span>MATLAB</span><b>✳</b><span>CANoe</span><b>✳</b><span>Vector Toolchain</span><b>✳</b><span>DFMEA</span><b>✳</b><span>VAVE</span><b>✳</b><span>IATF 16949</span><b>✳</b><span>ISO 16750</span><b>✳</b><span>Six Sigma Black Belt</span><b>✳</b>
+        </div></div>
+        <div class="marquee-row slow"><div class="marquee-track">
+          <span>Automotive Electrical Design</span><b>✳</b><span>FTA</span><b>✳</b><span>FMEA</span><b>✳</b><span>DRBFM</span><b>✳</b><span>NX CAD</span><b>✳</b><span>NX Drawing</span><b>✳</b><span>Reliability Engineering</span><b>✳</b><span>CAE</span><b>✳</b><span>Project Coordination</span><b>✳</b>
+          <span>Automotive Electrical Design</span><b>✳</b><span>FTA</span><b>✳</b><span>FMEA</span><b>✳</b><span>DRBFM</span><b>✳</b><span>NX CAD</span><b>✳</b><span>NX Drawing</span><b>✳</b><span>Reliability Engineering</span><b>✳</b><span>CAE</span><b>✳</b><span>Project Coordination</span><b>✳</b>
+        </div></div>
+        <div class="marquee-row reverse slow"><div class="marquee-track">
+          <span>MATLAB</span><b>✳</b><span>CANoe</span><b>✳</b><span>Vector Toolchain</span><b>✳</b><span>DFMEA</span><b>✳</b><span>VAVE</span><b>✳</b><span>IATF 16949</span><b>✳</b><span>ISO 16750</span><b>✳</b><span>Six Sigma Black Belt</span><b>✳</b>
+          <span>MATLAB</span><b>✳</b><span>CANoe</span><b>✳</b><span>Vector Toolchain</span><b>✳</b><span>DFMEA</span><b>✳</b><span>VAVE</span><b>✳</b><span>IATF 16949</span><b>✳</b><span>ISO 16750</span><b>✳</b><span>Six Sigma Black Belt</span><b>✳</b>
+        </div></div>
+      </div>
     </section>
 
-    <section class="intro section-shell" id="about">
-      <div class="section-meta"><span>ABOUT ME</span><span>01 / INTRODUCTION</span></div>
-      <div class="intro-grid">
-        <div class="intro-heading"><span class="eyebrow">A LITTLE ABOUT MY WORK</span><h2>Intro<span>.</span></h2><div class="intro-portrait"><img src="assets/profile.webp" alt="Professional portrait of Nishank Sinha" loading="lazy"><div class="portrait-caption">E/E · AUTOMOTIVE<br>DESIGN & DEVELOPMENT</div></div></div>
-        <div class="intro-copy">
-          <div class="glass-card">
-            <p class="intro-lead">Hello, I’m <strong>Nishank.</strong> An <strong>E/E Automotive Professional</strong> with 3 years of experience in automotive electrical design.</p>
-            <p>I work across controller design, systems engineering and reliability-focused problem solving — connecting requirements, electrical architecture, packaging and failure analysis to build robust automotive solutions.</p>
-            <p>My approach combines structured engineering methods with practical design thinking, from the first requirement through analysis, design review and validation.</p>
-            <div class="intro-tags"><span>CONTROLLER DESIGN</span><span>SYSTEMS ENGINEERING</span><span>RELIABILITY</span></div>
-          </div>
-          <div class="intro-facts"><div><b>03<span>+</span></b><small>YEARS IN AUTOMOTIVE<br>ELECTRICAL DESIGN</small></div><div><b>E/E</b><small>ENGINEERING<br>FOCUS</small></div><div><b>V</b><small>MODEL-DRIVEN<br>DEVELOPMENT</small></div></div>
+    <section class="services section-pad" id="services">
+      <div class="section-topline"><span>CAPABILITIES</span><span>02 / WHAT I CAN DO</span></div>
+      <div class="section-intro-row"><div><p class="eyebrow">ENGINEERING PRACTICE</p><h2 class="section-heading">WHAT I CAN DO<span class="accent-dot">.</span></h2></div><p class="section-intro">A connected view of electrical design, systems thinking, reliability and the details that make a robust automotive product.</p></div>
+      <div class="capability-list">
+        <article class="capability-item is-open"><button class="capability-toggle" aria-expanded="true"><span class="capability-number">01</span><span class="capability-title">AUTOMOTIVE CONTROLLER &amp; ELECTRICAL DESIGN</span><span class="capability-arrow">↘</span></button><div class="capability-content"><div class="capability-points"><span>Automotive controller electrical design concepts</span><span>Power input, output and protection considerations</span><span>High-side switch, FET and relay application understanding</span><span>Electrical interface and connector-level design coordination</span></div><p>Translating functional needs into practical controller and electrical design considerations, with attention to robustness, interfaces and vehicle-level operating conditions.</p></div></article>
+        <article class="capability-item"><button class="capability-toggle" aria-expanded="false"><span class="capability-number">02</span><span class="capability-title">SYSTEMS ENGINEERING &amp; REQUIREMENTS</span><span class="capability-arrow">↘</span></button><div class="capability-content"><div class="capability-points"><span>Requirements decomposition and traceability</span><span>System architecture and discipline-level interfaces</span><span>V-model development thinking</span><span>Technical reviews and change coordination</span></div><p>Connecting stakeholder expectations to system requirements, architecture and detailed engineering activities through a structured development flow.</p></div></article>
+        <article class="capability-item"><button class="capability-toggle" aria-expanded="false"><span class="capability-number">03</span><span class="capability-title">RELIABILITY &amp; FAILURE ANALYSIS</span><span class="capability-arrow">↘</span></button><div class="capability-content"><div class="capability-points"><span>Failure Tree Analysis (FTA)</span><span>Failure Mode and Effects Analysis (FMEA)</span><span>DRBFM and design risk reviews</span><span>Fault detection logic and root-cause investigation</span></div><p>Applying systematic risk and failure-analysis methods to understand failure paths, challenge assumptions and support robust design decisions.</p></div></article>
+        <article class="capability-item"><button class="capability-toggle" aria-expanded="false"><span class="capability-number">04</span><span class="capability-title">CAD, PACKAGING &amp; TOLERANCE STUDIES</span><span class="capability-arrow">↘</span></button><div class="capability-content"><div class="capability-points"><span>Siemens NX CAD modelling and NX drawings</span><span>Controller and bracket packaging concepts</span><span>Datum strategy and geometric tolerancing</span><span>Stack-up studies and interface clearances</span></div><p>Bringing mechanical packaging details into the electrical controller context, with focus on mounting interfaces, tolerances and manufacturable design intent.</p></div></article>
+        <article class="capability-item"><button class="capability-toggle" aria-expanded="false"><span class="capability-number">05</span><span class="capability-title">ENGINEERING ANALYSIS &amp; VALIDATION</span><span class="capability-arrow">↘</span></button><div class="capability-content"><div class="capability-points"><span>CAE-supported engineering workflows</span><span>Electrical and environmental requirement review</span><span>Design verification planning and evidence review</span><span>EMI/EMC and protection topics in controller design</span></div><p>Using analysis and validation thinking to check design assumptions against operating requirements and product robustness expectations.</p></div></article>
+        <article class="capability-item"><button class="capability-toggle" aria-expanded="false"><span class="capability-number">06</span><span class="capability-title">PROJECT &amp; TECHNICAL COORDINATION</span><span class="capability-arrow">↘</span></button><div class="capability-content"><div class="capability-points"><span>Cross-functional engineering coordination</span><span>Task, issue and milestone tracking</span><span>Technical ownership and design review preparation</span><span>Supplier and stakeholder communication</span></div><p>Keeping engineering work aligned through clear ownership, structured follow-up and focused technical communication.</p></div></article>
+      </div>
+    </section>
+
+    <section class="projects section-pad" id="projects">
+      <div class="section-topline"><span>SELECTED ENGINEERING WORK</span><span>03 / CASE STUDIES</span></div>
+      <div class="section-intro-row project-intro"><div><p class="eyebrow">ENGINEERING IN PRACTICE</p><h2 class="section-heading">SELECTED <em>work</em><span class="accent-dot">.</span></h2></div><div class="project-intro-right"><p>Four focused engineering case studies to develop into detailed portfolio stories — from requirements and failure analysis to power distribution and mechanical packaging.</p><a class="text-link" href="#contact">DISCUSS A PROJECT <span>↗</span></a></div></div>
+      <div class="project-grid">
+        <article class="project-card"><div class="project-visual"><img src="assets/controller-architecture.svg" alt="Illustrative automotive controller architecture visual" loading="lazy"><span class="project-visual-code">EE / 01</span></div><div class="project-card-meta"><span>01 — PLANNED CASE STUDY</span><span>↗</span></div><h3>CONTROLLER <em>Architecture</em></h3><p>A structured journey from stakeholder needs to system requirements, controller architecture, electrical interfaces and discipline-level design outputs.</p><div class="project-tags"><span>REQUIREMENTS</span><span>V-MODEL</span><span>ARCHITECTURE</span></div><small>CASE STUDY CONCEPT · DETAILS TO BE ADDED</small></article>
+        <article class="project-card"><div class="project-visual"><img src="assets/fault-analysis.svg" alt="Illustrative fault tree analysis diagram" loading="lazy"><span class="project-visual-code">RE / 02</span></div><div class="project-card-meta"><span>02 — PLANNED CASE STUDY</span><span>↗</span></div><h3>FAULT DIAGNOSTICS <em>&amp; FTA</em></h3><p>Investigating a controller fault indication through detection logic, possible fault paths, signal interpretation and a structured failure tree.</p><div class="project-tags"><span>FTA</span><span>FMEA</span><span>ROOT CAUSE</span></div><small>CASE STUDY CONCEPT · DETAILS TO BE ADDED</small></article>
+        <article class="project-card"><div class="project-visual"><img src="assets/power-distribution.svg" alt="Illustrative 12 volt power distribution block diagram" loading="lazy"><span class="project-visual-code">EE / 03</span></div><div class="project-card-meta"><span>03 — PLANNED CASE STUDY</span><span>↗</span></div><h3>12V POWER <em>Distribution</em></h3><p>A conceptual 12V power distribution and protection study covering input conditions, transient protection, switching elements, sensing and load interfaces.</p><div class="project-tags"><span>12V PDN</span><span>PROTECTION</span><span>CONTROLLER</span></div><small>CASE STUDY CONCEPT · DETAILS TO BE ADDED</small></article>
+        <article class="project-card"><div class="project-visual"><img src="assets/tolerance-study.svg" alt="Illustrative controller mounting bracket technical drawing" loading="lazy"><span class="project-visual-code">CAD / 04</span></div><div class="project-card-meta"><span>04 — PLANNED CASE STUDY</span><span>↗</span></div><h3>CONTROLLER <em>Packaging</em></h3><p>A mounting and tolerance stack-up study exploring datum strategy, bracket interfaces, positional variation and fit across a controller sub-assembly.</p><div class="project-tags"><span>NX CAD</span><span>GD&amp;T</span><span>STACK-UP</span></div><small>CASE STUDY CONCEPT · DETAILS TO BE ADDED</small></article>
+      </div>
+
+      <div class="curiosity-game" id="curiosityGame" data-breakout>
+        <div class="game-side-note"><span>GOOD ENGINEERING IS IN THE DETAILS</span></div>
+        <div class="game-main">
+          <div class="game-heading"><div><p class="eyebrow">BUILT ON CURIOSITY</p><h3>Think. Design. Verify<span class="accent-dot">.</span></h3><p class="game-subtitle">A little systems thinking, disguised as a game.</p></div><div class="game-status"><div><small>SCORE</small><strong id="gameScore">0000</strong></div><div class="game-lives-wrap"><small>RUNS LEFT</small><div class="game-lives" id="gameLives" aria-label="3 balls remaining"><i class="life-dot"></i><i class="life-dot"></i><i class="life-dot"></i></div></div></div></div>
+          <div class="game-screen"><canvas id="breakoutCanvas" width="960" height="440" aria-label="Interactive brick breaker game. Move the paddle with your mouse, touch or arrow keys."></canvas><div class="game-overlay" id="gameOverlay"><span class="game-overlay-kicker">SCROLL TO START</span><strong>READY WHEN YOU ARE</strong><span>Move the paddle to keep the system running.</span></div></div>
+          <div class="game-footer"><span>MOUSE / TOUCH / ← → TO MOVE</span><span>LET THE BALL RUN · KEEP IT IN PLAY</span><button id="gameReplay" type="button">REPLAY <span>↻</span></button></div>
         </div>
       </div>
-      <div class="stack-block"><div class="stack-label">THE ENGINEERING TOOLKIT</div><div class="stack-marquee"><div class="stack-track"><span>Automotive Electrical Design</span><i>✳</i><span>FTA</span><i>✳</i><span>FMEA</span><i>✳</i><span>DRBFM</span><i>✳</i><span>NX CAD</span><i>✳</i><span>NX Drawing</span><i>✳</i><span>Reliability Engineering</span><i>✳</i><span>CAE</span><i>✳</i><span>Project Coordination</span><i>✳</i><span>Automotive Electrical Design</span><i>✳</i><span>FTA</span><i>✳</i><span>FMEA</span><i>✳</i><span>DRBFM</span><i>✳</i><span>NX CAD</span><i>✳</i><span>NX Drawing</span><i>✳</i><span>Reliability Engineering</span><i>✳</i><span>CAE</span><i>✳</i><span>Project Coordination</span><i>✳</i></div></div><div class="stack-marquee is-reverse" aria-hidden="true"><div class="stack-track"><span>MATLAB</span><i>✳</i><span>CANoe</span><i>✳</i><span>Vector Toolchain</span><i>✳</i><span>DFMEA</span><i>✳</i><span>VAVE</span><i>✳</i><span>IATF 16949</span><i>✳</i><span>ISO 16750</span><i>✳</i><span>Six Sigma Black Belt</span><i>✳</i><span>MATLAB</span><i>✳</i><span>CANoe</span><i>✳</i><span>Vector Toolchain</span><i>✳</i><span>DFMEA</span><i>✳</i><span>VAVE</span><i>✳</i><span>IATF 16949</span><i>✳</i><span>ISO 16750</span><i>✳</i><span>Six Sigma Black Belt</span><i>✳</i><span>MATLAB</span><i>✳</i><span>CANoe</span><i>✳</i><span>Vector Toolchain</span><i>✳</i><span>DFMEA</span><i>✳</i><span>VAVE</span><i>✳</i><span>IATF 16949</span><i>✳</i><span>ISO 16750</span><i>✳</i><span>Six Sigma Black Belt</span><i>✳</i><span>MATLAB</span><i>✳</i><span>CANoe</span><i>✳</i><span>Vector Toolchain</span><i>✳</i><span>DFMEA</span><i>✳</i><span>VAVE</span><i>✳</i><span>IATF 16949</span><i>✳</i><span>ISO 16750</span><i>✳</i><span>Six Sigma Black Belt</span><i>✳</i></div></div></div>
     </section>
 
-    <section class="services section-shell" id="services">
-      <div class="section-meta"><span>CAPABILITIES</span><span>02 / WHAT I CAN DO</span></div>
-      <div class="section-display"><span>WHAT I</span><span>CAN <em>DO</em></span></div>
-      <div class="accordion" id="service-accordion">
-        <article class="service-row open"><button class="service-trigger" aria-expanded="true"><span class="service-num">01</span><span class="service-name">AUTOMOTIVE CONTROLLER & ELECTRICAL DESIGN</span><span class="service-arrow">↘</span></button><div class="service-content"><ul><li>Automotive controller electrical design concepts</li><li>Power input, output and protection considerations</li><li>High-side switch, FET and relay application understanding</li><li>Electrical interface and connector-level design coordination</li></ul><p>Translating functional needs into practical controller and electrical design considerations, with attention to robustness, interfaces and vehicle-level operating conditions.</p></div></article>
-        <article class="service-row"><button class="service-trigger" aria-expanded="false"><span class="service-num">02</span><span class="service-name">SYSTEMS ENGINEERING & REQUIREMENTS</span><span class="service-arrow">↘</span></button><div class="service-content"><ul><li>Requirements decomposition and traceability</li><li>System architecture and discipline-level interfaces</li><li>V-model development thinking</li><li>Technical reviews and change coordination</li></ul><p>Connecting stakeholder expectations to system requirements, architecture and detailed engineering activities through a structured development flow.</p></div></article>
-        <article class="service-row"><button class="service-trigger" aria-expanded="false"><span class="service-num">03</span><span class="service-name">RELIABILITY & FAILURE ANALYSIS</span><span class="service-arrow">↘</span></button><div class="service-content"><ul><li>Failure Tree Analysis (FTA)</li><li>Failure Mode and Effects Analysis (FMEA)</li><li>DRBFM and design risk reviews</li><li>Fault detection logic and root-cause investigation</li></ul><p>Applying systematic risk and failure-analysis methods to understand failure paths, challenge assumptions and support robust design decisions.</p></div></article>
-        <article class="service-row"><button class="service-trigger" aria-expanded="false"><span class="service-num">04</span><span class="service-name">CAD, PACKAGING & TOLERANCE STUDIES</span><span class="service-arrow">↘</span></button><div class="service-content"><ul><li>Siemens NX CAD modelling and NX drawings</li><li>Controller and bracket packaging concepts</li><li>Datum strategy and geometric tolerancing</li><li>Stack-up studies and interface clearances</li></ul><p>Bringing mechanical packaging details into the electrical controller context, with focus on mounting interfaces, tolerances and manufacturable design intent.</p></div></article>
-        <article class="service-row"><button class="service-trigger" aria-expanded="false"><span class="service-num">05</span><span class="service-name">ENGINEERING ANALYSIS & VALIDATION</span><span class="service-arrow">↘</span></button><div class="service-content"><ul><li>CAE-supported engineering workflows</li><li>Electrical and environmental requirement review</li><li>Design verification planning and evidence review</li><li>EMI/EMC and protection topics in controller design</li></ul><p>Using analysis and validation thinking to check design assumptions against operating requirements and product robustness expectations.</p></div></article>
-        <article class="service-row"><button class="service-trigger" aria-expanded="false"><span class="service-num">06</span><span class="service-name">PROJECT & TECHNICAL COORDINATION</span><span class="service-arrow">↘</span></button><div class="service-content"><ul><li>Cross-functional engineering coordination</li><li>Task, issue and milestone tracking</li><li>Technical ownership and design review preparation</li><li>Supplier and stakeholder communication</li></ul><p>Keeping engineering work aligned through clear ownership, structured follow-up and focused technical communication.</p></div></article>
-      </div>
-    </section>
-
-    <section class="projects section-shell" id="projects">
-      <div class="section-meta"><span>SELECTED ENGINEERING WORK</span><span>03 / CASE STUDIES</span></div>
-      <div class="projects-intro"><h2>SELECTED <em>work</em></h2><div><p>Four focused engineering case studies to develop into detailed portfolio stories — from requirements and failure analysis to power distribution and mechanical packaging.</p><a class="pill-link" href="#contact">DISCUSS A PROJECT <span>↗</span></a></div></div>
-      <article class="project-card">
-        <div class="project-visual"><img src="assets/controller-architecture.svg" alt="Illustrative automotive controller architecture visual"><span class="visual-index">EE / 01</span></div>
-        <div class="project-info"><span class="project-index">01 — PLANNED CASE STUDY</span><h3>CONTROLLER<br><em>Architecture</em></h3><p>A structured journey from stakeholder needs to system requirements, controller architecture, electrical interfaces and discipline-level design outputs.</p><div class="project-tags"><span>REQUIREMENTS</span><span>V-MODEL</span><span>ARCHITECTURE</span></div><span class="project-note">CASE STUDY CONCEPT · DETAILS TO BE ADDED</span></div>
-      </article>
-      <article class="project-card reverse">
-        <div class="project-visual"><img src="assets/fault-analysis.svg" alt="Illustrative fault tree analysis diagram"><span class="visual-index">RE / 02</span></div>
-        <div class="project-info"><span class="project-index">02 — PLANNED CASE STUDY</span><h3>FAULT DIAGNOSTICS<br>& <em>FTA</em></h3><p>Investigating a controller fault indication through detection logic, possible fault paths, signal interpretation and a structured failure tree.</p><div class="project-tags"><span>FTA</span><span>FMEA</span><span>ROOT CAUSE</span></div><span class="project-note">CASE STUDY CONCEPT · DETAILS TO BE ADDED</span></div>
-      </article>
-      <article class="project-card">
-        <div class="project-visual"><img src="assets/power-distribution.svg" alt="Illustrative 12 volt power distribution block diagram"><span class="visual-index">EE / 03</span></div>
-        <div class="project-info"><span class="project-index">03 — PLANNED CASE STUDY</span><h3>12V POWER<br><em>Distribution</em></h3><p>A conceptual 12V power distribution and protection study covering input conditions, transient protection, switching elements, sensing and load interfaces.</p><div class="project-tags"><span>12V PDN</span><span>PROTECTION</span><span>CONTROLLER</span></div><span class="project-note">CASE STUDY CONCEPT · DETAILS TO BE ADDED</span></div>
-      </article>
-      <article class="project-card reverse">
-        <div class="project-visual"><img src="assets/tolerance-study.svg" alt="Illustrative controller mounting bracket technical drawing"><span class="visual-index">CAD / 04</span></div>
-        <div class="project-info"><span class="project-index">04 — PLANNED CASE STUDY</span><h3>CONTROLLER<br><em>Packaging</em></h3><p>A mounting and tolerance stack-up study exploring datum strategy, bracket interfaces, positional variation and fit across a controller sub-assembly.</p><div class="project-tags"><span>NX CAD</span><span>GD&T</span><span>STACK-UP</span></div><span class="project-note">CASE STUDY CONCEPT · DETAILS TO BE ADDED</span></div>
-      </article>
-    </section>
-
-    <section class="rnd-section" id="rnd">
-      <h2 class="sr-only">R&amp;D brick breaker game</h2>
-      <div class="section-meta section-shell"><span>R&amp;D LAB</span><span>04 / BRICK BREAKER</span></div>
-      <div class="rnd-stage section-shell">
-        <div class="rnd-hud" aria-live="off"><span>SCORE<b id="rnd-score">0</b></span><span>BRICKS LEFT<b id="rnd-left">0</b></span><span>BALLS<b id="rnd-lives">3</b></span></div>
-        <div class="rnd-board" id="rnd-board" data-state="serve">
-          <canvas id="rnd-canvas" tabindex="0" role="img" aria-label="Brick breaker game. The bricks spell R and D. Move the paddle with a mouse, touch or the left and right arrow keys. Press space or click to launch the ball."></canvas>
-          <div class="rnd-overlay" id="rnd-overlay" role="status">
-            <p id="rnd-message"></p>
-            <button class="pill-link" id="rnd-action" type="button"><span id="rnd-action-label">LAUNCH</span> <span aria-hidden="true">↗</span></button>
-          </div>
-        </div>
-        <p class="rnd-hint">MOUSE, TOUCH OR ← → TO MOVE · CLICK OR SPACE TO LAUNCH</p>
-      </div>
-      <div class="rnd-footer section-shell"><p>Clear every brick to finish the run.</p><span>RESEARCH · DEVELOP · REPEAT.</span></div>
-    </section>
-
-    <section class="contact section-shell" id="contact">
-      <div class="contact-backdrop" aria-hidden="true"></div>
-      <div class="contact-left"><span class="available"><i></i> OPEN TO ENGINEERING CONVERSATIONS</span><h2>Get in <em>touch</em></h2><p>Interested in automotive electronics, controller development, reliability engineering or collaborative problem solving? Let’s connect.</p><div class="contact-actions"><a class="button-light" href="mailto:sinhnofficial@gmail.com">SEND AN EMAIL <span>↗</span></a><a class="button-outline" href="https://www.linkedin.com/in/nishank-sinha-686646200/" target="_blank" rel="noopener noreferrer">LINKEDIN <span>↗</span></a></div></div>
-      <div class="contact-card"><div class="contact-detail"><small>EMAIL</small><a href="mailto:sinhnofficial@gmail.com">sinhnofficial@gmail.com</a></div><div class="contact-detail"><small>FOCUS</small><span>Automotive E/E · Controller Design</span></div><div class="contact-detail"><small>BASED IN</small><span>India</span></div><div class="contact-detail social-detail"><small>ELSEWHERE</small><div class="social-icons"><a href="https://www.linkedin.com/in/nishank-sinha-686646200/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">in</a><a href="https://github.com/SinhNish7" aria-label="GitHub" target="_blank" rel="noopener noreferrer">GH</a></div></div></div>
+    <section class="contact section-pad" id="contact">
+      <div class="section-topline"><span>OPEN TO ENGINEERING CONVERSATIONS</span><span>04 / CONTACT</span></div>
+      <div class="contact-inner"><div><p class="eyebrow">LET'S CONNECT</p><h2 class="section-heading">Get in <em>touch</em><span class="accent-dot">.</span></h2><p class="contact-copy">Interested in automotive electronics, controller development, reliability engineering or collaborative problem solving? Let’s connect.</p><a class="contact-email" href="mailto:sinhnofficial@gmail.com">sinhnofficial@gmail.com <span>↗</span></a></div><div class="contact-links"><a href="https://www.linkedin.com/in/nishank-sinha-686646200/" target="_blank" rel="noreferrer"><span>LINKEDIN</span><strong>Professional profile ↗</strong></a><a href="https://github.com/SinhNish7" target="_blank" rel="noreferrer"><span>GITHUB</span><strong>Code &amp; projects ↗</strong></a></div></div>
+      <div class="contact-details"><div><small>EMAIL</small><span>sinhnofficial@gmail.com</span></div><div><small>FOCUS</small><span>Automotive E/E · Controller Design</span></div><div><small>BASED IN</small><span>India</span></div></div>
     </section>
   </main>
 
-  <footer class="site-footer"><span>© <span id="year"></span> Nishank Sinha. All rights reserved.</span><div><a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#projects">PROJECTS</a><a href="#contact">CONTACT</a></div><span>DESIGNED FOR THE DETAILS.</span></footer>
-  <script src="script.js?v=2"></script>
-  <script src="game.js?v=2" defer></script>
-  <script src="motion.js?v=3" defer></script>
+  <footer class="site-footer"><a class="brand" href="#home">NISHANK SINHA</a><span>© <span id="year">2026</span> Nishank Sinha. All rights reserved.</span><span>DESIGNED FOR THE DETAILS.</span><a href="#home">BACK TO TOP ↑</a></footer>
 </body>
 </html>
