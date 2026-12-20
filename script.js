@@ -323,7 +323,7 @@
     document.documentElement.classList.add('intro-lock');
 
     // Timings in ms. Longer than before so the HI -> NISHANK move can be followed.
-    const HOLD_HI = 1100, FLY = 1800, HOLD_NAME = 1700, HOLD_WORD = 1100;
+    const HOLD_HI = 1100, FLY = 1800, HOLD_NAME = 1200, HOLD_WORD = 1100;
 
     const lockup = $('#introLockup');
     const sourceH = $('[data-hi-letter="H"]');
